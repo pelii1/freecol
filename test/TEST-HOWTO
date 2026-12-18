@@ -74,7 +74,7 @@ did not pass the assertion.
 
 5. How do I write test cases?
 
-* Create a new class in the test/src folder that extends the class TestCase (import org.junit.*).
+* Create a new class in the src/test/java folder that extends the class TestCase (import org.junit.*).
   All methods in this class that have a name that starts in "test...." will be executed.
 
 * To check basic conditions use assertEquals, assertTrue, assertFalse, assertNotNull, etc...
@@ -99,7 +99,7 @@ a.) In Eclipse to run a test case:
   Right click the Test class -> Run As... -> JUnit Test
 
 b.) On the command line the main directory (replace the text between $ $):
-  java -cp $classpath for the class files from both src/ and test/src$;test/lib/junit.jar junit.swingui.TestRunnerorg $fully qualified name of the test class$
+  java -cp $classpath for the class files from both src/main/java/ and src/test/java$;test/lib/junit.jar junit.swingui.TestRunnerorg $fully qualified name of the test class$
 
 For instance if bin is your target directory and you want to run all tests
 

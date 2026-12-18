@@ -1,0 +1,11 @@
+# Szándékosan szűk hatókör: nincs általános normalizálás a régi fán.
+/.editorconfig text eol=lf
+/.gitattributes text eol=lf
+/AGENTS.md text eol=lf
+/DEVELOPMENT.md text eol=lf
+/pom.xml text eol=lf
+/.mvn/wrapper/maven-wrapper.properties text eol=lf
+/mvnw text eol=lf
+/mvnw.cmd text eol=crlf
+/src/main/java/**/*.java text eol=lf
+/src/test/java/**/*.java text eol=lf

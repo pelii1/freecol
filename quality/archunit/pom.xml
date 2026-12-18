@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>net.sf.freecol.quality</groupId><artifactId>architecture-probe</artifactId><version>1.0-SNAPSHOT</version>
+  <properties><architecture.tests>${project.basedir}/disabled</architecture.tests><maven.compiler.release>25</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <build><testSourceDirectory>${architecture.tests}</testSourceDirectory><directory>${project.basedir}/../../target/archunit</directory>
+    <plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.4</version><configuration><skipTests>true</skipTests></configuration></plugin>
+    </plugins>
+  </build>
+  <profiles><profile><id>architecture</id><properties><architecture.tests>${project.basedir}/tests</architecture.tests></properties>
+    <dependencies>
+      <dependency><groupId>com.tngtech.archunit</groupId><artifactId>archunit</artifactId><version>1.4.1</version><scope>test</scope></dependency>
+      <dependency><groupId>junit</groupId><artifactId>junit</artifactId><version>4.13.2</version><scope>test</scope></dependency>
+    </dependencies>
+    <build><plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.4</version>
+        <configuration><skipTests>false</skipTests><failIfNoTests>true</failIfNoTests><includes><include>**/ArchitecturePreparationTest.java</include></includes><systemPropertyVariables><freecol.classes>${freecol.classes}</freecol.classes></systemPropertyVariables></configuration>
+      </plugin>
+    </plugins></build>
+  </profile></profiles>
+</project>

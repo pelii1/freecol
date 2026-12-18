@@ -20,6 +20,7 @@
 package net.sf.freecol.common.model;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -120,7 +121,23 @@ public class EuropeanNationType extends NationType {
         if (difficultyMap != null) {
             result.putAll(difficultyMap);
         }
-        return new ArrayList<>(result.values());
+        // Starting units receive object IDs in this order. Preserve the Java 11
+        // order for the built-in slots without relying on HashMap iteration.
+        List<String> slots = new ArrayList<>(result.keySet());
+        slots.sort(Comparator.comparingInt(EuropeanNationType::startingSlotOrder)
+            .thenComparing(Comparator.naturalOrder()));
+        List<AbstractUnit> units = new ArrayList<>(slots.size());
+        for (String slot : slots) units.add(result.get(slot));
+        return units;
+    }
+
+    private static int startingSlotOrder(String slot) {
+        switch (slot) {
+        case "ship": return 0;
+        case "pioneer": return 1;
+        case "soldier": return 2;
+        default: return 3;
+        }
     }
 
     /**

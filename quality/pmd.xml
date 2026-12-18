@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<ruleset name="FreeCol M1.07" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0">
+  <description>Initial correctness baseline; production sources only.</description>
+  <rule ref="category/java/errorprone.xml"/>
+</ruleset>

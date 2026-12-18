@@ -1,0 +1,8 @@
+# FreeCol – emberi és LLM-es fejlesztési szabályok
+
+- Munkakezdéskor nézd meg a Git-ágat, a HEAD-et és a munkafa állapotát. Őrizd meg a már meglévő módosításokat és új fájlokat; ne állítsd vissza, ne stage-eld és ne commitold őket külön jóváhagyás nélkül.
+- A feladat hatókörén belül dolgozz. Az R1 modernizáció alatt ne módosíts játékszabályt, publikus viselkedést, függőségverziót vagy tesztkiválasztást külön döntés nélkül. Ne futtass teljes repoformázást, `git add --renormalize .` parancsot vagy tömeges kódolás-/sorvégkonverziót.
+- Az aktuális build és ellenőrzés leírása: [DEVELOPMENT.md](DEVELOPMENT.md). A Maven Wrapperhez és a fordításhoz JDK 25 kell. Az Ant + JDK 11 referencia elkülönített; az Ant kiadási és publikálási céljait ne futtasd engedély nélkül.
+- Az új Java-kód és fejlesztési dokumentáció UTF-8 BOM nélkül készüljön. A meglévő fájlban kövesd a helyi tördelést; régi erőforrások és fordítások formátumát csak külön feladatban változtasd. A pontos sorvégszabályt a `.gitattributes` és az `.editorconfig` adja.
+- Ember és LLM ugyanazt a kaput használja: változtatás előtt azonosítsd a várt viselkedést és a releváns tesztet; utána nézd át a diffet és az új fájlokat, futtasd a célzott próbát és a teljes 439-es referenciacsomagot. Ha a viselkedés változik, legyen célzott regressziós teszt. Produkciós Java-változásnál ellenőrizd a minőségkaput is; ne rejtsd el a hibát teszt kihagyásával vagy baseline-frissítéssel.
+- Az LLM javaslata nem bizonyíték. A hivatkozott fájlokat, API-kat és parancsokat ellenőrizd; egy ember vizsgálja felül a szándékot, a diffet, a valódi eredményt és az új kivételeket beolvasztás előtt. Beszámolóban add meg a parancsot, környezetet, eredményt és bizonyítékot; nevezd meg külön azt, ami kimaradt vagy blokkolt.

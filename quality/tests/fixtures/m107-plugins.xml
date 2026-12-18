@@ -1,0 +1,15 @@
+<profile xmlns="http://maven.apache.org/POM/4.0.0">
+  <id>quality</id>
+  <build><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-pmd-plugin</artifactId><version>3.28.0</version>
+      <configuration><targetJdk>25</targetJdk><includeTests>false</includeTests><linkXRef>false</linkXRef><skipPmdError>false</skipPmdError><failOnViolation>false</failOnViolation><minimumTokens>100</minimumTokens><format>xml</format><rulesets><ruleset>${project.basedir}/quality/pmd.xml</ruleset></rulesets></configuration>
+    </plugin>
+    <plugin><groupId>com.github.spotbugs</groupId><artifactId>spotbugs-maven-plugin</artifactId><version>4.9.8.2</version>
+      <configuration><effort>Max</effort><threshold>Low</threshold><xmlOutput>true</xmlOutput><failOnError>true</failOnError><maxHeap>1024</maxHeap></configuration>
+    </plugin>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-checkstyle-plugin</artifactId><version>3.6.0</version>
+      <dependencies><dependency><groupId>com.puppycrawl.tools</groupId><artifactId>checkstyle</artifactId><version>12.3.0</version></dependency></dependencies>
+      <configuration><configLocation>quality/checkstyle.xml</configLocation><includeTestSourceDirectory>false</includeTestSourceDirectory><includeResources>false</includeResources><includeTestResources>false</includeTestResources><failOnViolation>false</failOnViolation><failsOnError>false</failsOnError><outputFileFormat>xml</outputFileFormat></configuration>
+    </plugin>
+  </plugins></build>
+</profile>

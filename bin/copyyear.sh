@@ -1,7 +1,7 @@
 #! /bin/sh
 # Update the copyright year in the boilerplate at the top of the files.
 #
-test -r "src/net/sf/freecol/FreeCol.java" \
+test -r "src/main/java/net/sf/freecol/FreeCol.java" \
     || (echo "Run from a FreeCol git directory" ; exit 1)
 
 Y=`date +%Y`

@@ -57,7 +57,11 @@ public class RandomUtils {
         }
 
         private void refill() {
-            this.cache = this.random.ints(this.size, 0, this.range).toArray();
+            // Preserve the Java 11 seeded map sequence across Java runtimes.
+            this.cache = new int[this.size];
+            for (int i = 0; i < this.size; i++) {
+                this.cache[i] = this.random.nextInt(this.range);
+            }
             this.index = 0;
             RandomUtils.logArray(logger,
                 logMe + "/" + String.valueOf(generation), this.cache);

@@ -1,37 +1,50 @@
-
-name: Build
+name: R1 CI
 on:
   push:
-    branches:
-      - master
-    
-jobs:
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-java@v5
-        with:
-          distribution: 'temurin'
-          java-version: '11'
-      
-      - name: Run tests
-        shell: bash
-        run: |
-          ant -noinput -buildfile build.xml testall
-          
-      - name: Build artifacts
-        shell: bash
-        run: |
-          ant -noinput -buildfile build.xml nightly-release
+    branches: [master, sf-auto-merge]
+  pull_request:
+    branches: [master, sf-auto-merge]
 
-      - uses: "marvinpinto/action-automatic-releases@latest"
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALSA_CONFIG_PATH: /dev/null
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          repo_token: "${{ secrets.GITHUB_TOKEN }}"
-          automatic_release_tag: "latest"
-          prerelease: true
-          title: "Development Build"
-          files: |
-            dist/releases/*
+          persist-credentials: false
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Local Maven repository
+        run: echo "FREECOL_M2=$RUNNER_TEMP/freecol-m2" >> "$GITHUB_ENV"
+      - name: Build contracts
+        run: |
+          python3 -m unittest discover -s build-support/tests -v
+          python3 -m unittest discover -s quality/tests -v
+      - name: Vendor bootstrap
+        run: |
+          bash build-support/bootstrap-vendor.sh
+      - name: Reference suite (439)
+        run: |
+          ./mvnw -B -ntp -Dmaven.repo.local="$FREECOL_M2" clean verify
+      - name: Quality gate (analyzers and jdeps)
+        run: |
+          ./mvnw -B -ntp -Dmaven.repo.local="$FREECOL_M2" -Pquality clean verify
+      - name: Coverage report
+        run: |
+          ./mvnw -B -ntp -Dmaven.repo.local="$FREECOL_M2" -Pcoverage clean verify
+      - name: Local release rehearsal
+        run: |
+          ./mvnw -B -ntp -Dmaven.repo.local="$FREECOL_M2" -Prelease clean verify
+          (cd target/release && sha256sum -c SHA256SUMS)
+          (cd target/freecol && java -jar FreeCol.jar --version)

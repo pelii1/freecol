@@ -1,0 +1,42 @@
+root = true
+
+[.editorconfig]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[.gitattributes]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[{AGENTS,DEVELOPMENT}.md]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[pom.xml]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+[.mvn/wrapper/maven-wrapper.properties]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[mvnw]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[mvnw.cmd]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+
+[src/{main,test}/java/**/*.java]
+charset = utf-8
+end_of_line = lf

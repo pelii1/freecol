@@ -14,7 +14,7 @@
     <property environment="env"/>
     <property name="freecol.data.dir" value="${basedir}/data"/>
     <property name="freecol.rules.dir" value="${basedir}/data/rules"/>
-    <property name="freecol.src.dir" value="${basedir}/src"/>
+    <property name="freecol.src.dir" value="${basedir}/src/main/java"/>
     <property name="freecol.build.dir" value="${basedir}/build"/>
     <property name="freecol.packaging.dir" value="${basedir}/packaging"/>
     <property name="freecol.release.dir" value="${basedir}/dist"/>
@@ -25,7 +25,7 @@
     <property name="freecol.metaserver.jar.file"
               value="${basedir}/FreeCol-metaserver.jar"/>
     <property name="freecol.overview.file"
-              value="${freecol.src.dir}/overview.html"/>
+              value="${basedir}/src/overview.html"/>
     <property name="test" value="AllTests"/>
     <property name="miglayout-swing.jar"
               value="jars/miglayout-swing-5.3.jar"/>
@@ -118,7 +118,7 @@
     <!-- Compile the JUnit tests -->
     <target name="compile-test" depends="init">
         <mkdir dir="${freecol.build.dir}"/>
-        <javac srcdir="test/src"
+        <javac srcdir="src/test/java"
                destdir="${freecol.build.dir}"
                classpathref="test.build.classpath"
                encoding="UTF-8"
@@ -771,7 +771,7 @@
 
             <!--
                 <batchtest fork="false" todir="${freecol.build.dir}/report/xml">
-                <fileset dir="test/src" includes="**/*Test.java" />
+                <fileset dir="src/test/java" includes="**/*Test.java" />
                 </batchtest>
             -->
             <sysproperty key="java.awt.headless" value="true" />
@@ -811,9 +811,9 @@
     </target>
 
     <target name="build-unit-tests" depends="build">
-        <depend srcDir="test/src" destDir="${freecol.build.dir}"
+        <depend srcDir="src/test/java" destDir="${freecol.build.dir}"
                 cache="${freecol.build.dir}" />
-        <javac srcdir="test/src"
+        <javac srcdir="src/test/java"
                destdir="${freecol.build.dir}"
                classpathref="test.build.classpath"
                encoding="UTF-8"

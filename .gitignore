@@ -18,6 +18,7 @@ FreeCol*.jar
 src/*.MF
 build/installer/
 build/net/
+/target/
 doc/specification_*.html
 doc/*.aux
 doc/*.idx
